@@ -2,7 +2,7 @@
 Contributors: gunjanjaswal
 Tags: AI, featured image, DALL-E, stable diffusion, gemini
 Requires at least: 5.8
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 Requires PHP: 7.4
 Stable tag: 1.2.4
 License: GPLv2 or later
