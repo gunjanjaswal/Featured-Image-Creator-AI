@@ -607,7 +607,6 @@
 		function updateVisibility() {
 			var provider = $providerSelect.val();
 			var isOpenAI = provider === 'openai' || provider.indexOf('gpt-image') !== -1;
-			var isStability = provider === 'stability' || provider === 'seedream-4.5';
 			var isGemini = provider === 'gemini';
 
 			// Quality: Only for OpenAI
@@ -617,13 +616,9 @@
 				$qualityRow.hide();
 			}
 
-			// Output Format: Now for both Stability and OpenAI
-			// OpenAI defaults to PNG, but we can convert. Stability supports it natively.
-			if (isStability || isOpenAI) {
-				$formatRow.show();
-			} else {
-				$formatRow.hide();
-			}
+			// Output Format: every provider's image is converted locally, so it
+			// applies to all of them (WebP by default).
+			$formatRow.show();
 		}
 
 		// Initial state

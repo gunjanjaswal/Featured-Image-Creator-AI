@@ -78,7 +78,7 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 - **Three providers, many models** — OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Nano Banana 2.1), and Stability AI (Stable Diffusion 3, SeeDream).
 - **Bring your own API key**, encrypted at rest.
 - **Single or bulk** — one post from the editor, or every post in the background.
-- **Quality and format control** — Standard / HD / Low on OpenAI, and PNG / JPG / WEBP output.
+- **Quality and format control** — Standard / HD / Low on OpenAI, and WEBP (default) / JPG / PNG output. WEBP keeps a 1200×675 featured image around 50–150 KB.
 - **Custom prompt template** with a `{title}` placeholder.
 - **Auto-generate on publish** when a post goes live without a featured image.
 
@@ -100,9 +100,9 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 
 | Provider | Models | Quality options | Output formats |
 |----------|--------|-----------------|----------------|
-| 🟢 **OpenAI** | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst | Standard, HD, Low | PNG, JPG, WEBP (auto-converted) |
-| 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | PNG, JPG, WEBP (native) |
-| 🔵 **Google Gemini** | Nano Banana 2.1 (paid key) | — | PNG |
+| 🟢 **OpenAI** | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst | Standard, HD, Low | WEBP (default), JPG, PNG (auto-converted) |
+| 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | WEBP (default), JPG, PNG (native) |
+| 🔵 **Google Gemini** | Nano Banana 2.1 (paid key) | — | WEBP (default), JPG, PNG (auto-converted) |
 
 > 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-6-luna`) and Gemini (`gemini-3.5-flash-lite`) describe the image, while Stability AI falls back to the post title.
 
@@ -390,6 +390,14 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 ## 🗒️ Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.2.8
+- Much smaller images. WEBP is now the default output format, so a 1200×675 featured image is usually around 50–150 KB instead of about 1 MB as PNG.
+- Sites still set to PNG (the old default) switch to WEBP once on update. You can switch back under Settings > Output Format. If your server can't create WEBP files, JPG is used instead.
+- Images are now cropped to your image size before they're added to the Media Library, so WordPress creates its thumbnail sizes once. Before, it also left an extra set of thumbnail files made from the larger original.
+- The text and logo overlay, exact colour and social images now save at the same compression quality as everything else (82, WordPress's own default) instead of 90. Developers can change it with the `aifig_image_compression_quality` filter.
+- Stability AI: JPG output now asks Stability for "jpeg", the format name its API expects.
+- The Output Format setting now shows for every provider, Google Gemini included. Every provider's image is converted on your site, so the setting always applied.
 
 ### 1.2.7
 - Fix: the Google Gemini option works again. Google shut down Imagen (the model it used for images) and gemini-2.0-flash (used for Auto Alt Text), so Gemini image generation failed and alt text fell back to the post title.

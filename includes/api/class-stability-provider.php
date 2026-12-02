@@ -91,7 +91,12 @@ class AIFIG_Stability_Provider extends AIFIG_API_Interface
         $body .= $this->get_aspect_ratio_string($dimensions['width'], $dimensions['height']) . "\r\n";
 
         // Add output format
-        $output_format = get_option('aifig_output_format', 'png');
+        // Stability takes png, jpeg or webp (not "jpg"). The image is re-encoded
+        // on our side afterwards anyway, at the plugin's compression quality.
+        $output_format = AIFIG_Image_Generator::output_format();
+        if ('jpg' === $output_format) {
+            $output_format = 'jpeg';
+        }
         $body .= "--{$boundary}\r\n";
         $body .= "Content-Disposition: form-data; name=\"output_format\"\r\n\r\n";
         $body .= "{$output_format}\r\n";

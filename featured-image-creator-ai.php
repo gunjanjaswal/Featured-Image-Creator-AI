@@ -3,7 +3,7 @@
  * Plugin Name: Featured Image Creator AI
  * Plugin URI: https://github.com/gunjanjaswal/Featured-Image-Creator-AI
  * Description: Automatically generate 1200x675px featured images for posts using AI image generation APIs. Bring your own API key.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Requires at least: 5.8
  * Tested up to: 7.1
  * Requires PHP: 7.4
@@ -24,7 +24,7 @@ if (!defined('WPINC')) {
 /**
  * Current plugin version.
  */
-define('AIFIG_VERSION', '1.2.7');
+define('AIFIG_VERSION', '1.2.8');
 define('AIFIG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AIFIG_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('AIFIG_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -43,6 +43,10 @@ function aifig_activate()
 	// Fresh installs already start at 1200x675, so skip the one-time size
 	// migration that brings older installs onto that default.
 	add_option('aifig_size_migrated_1200x675', 1);
+
+	// Fresh installs save WebP by default, so skip the one-time PNG migration.
+	add_option('aifig_output_format', 'webp');
+	add_option('aifig_format_migrated_webp', 1);
 
 	// AI enhancements (1.1.0).
 	add_option('aifig_style_preset', 'none');
@@ -103,6 +107,29 @@ function aifig_migrate_image_size()
 	update_option('aifig_size_migrated_1200x675', 1);
 }
 add_action('admin_init', 'aifig_migrate_image_size');
+
+/**
+ * One-time migration: move installs still saving PNG over to WebP.
+ *
+ * PNG was the old default and makes ~1 MB featured images. On update, a site
+ * set to PNG switches to WebP once (JPG if the server can't write WebP). The
+ * site owner can switch back in Settings; the flag keeps this from running again.
+ *
+ * Runs on init (not admin_init) so it also happens before images made by
+ * scheduled posts or background bulk runs, when nobody has opened wp-admin yet.
+ */
+function aifig_migrate_output_format()
+{
+	if (get_option('aifig_format_migrated_webp')) {
+		return;
+	}
+	if ('png' === get_option('aifig_output_format')) {
+		$format = wp_image_editor_supports(array('mime_type' => 'image/webp')) ? 'webp' : 'jpg';
+		update_option('aifig_output_format', $format);
+	}
+	update_option('aifig_format_migrated_webp', 1);
+}
+add_action('init', 'aifig_migrate_output_format');
 
 /**
  * Autoloader for plugin classes.

@@ -132,6 +132,7 @@ class AIFIG_Social_Variants
 
             // Center-crop to the exact target aspect/size.
             $editor->resize($width, $height, true);
+            $editor->set_quality(AIFIG_Image_Generator::compression_quality());
 
             $tmp   = wp_tempnam(sanitize_file_name($title . '-' . $type) . '.' . $ext);
             $saved = $editor->save($tmp, $mime);

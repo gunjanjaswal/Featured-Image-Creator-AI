@@ -131,6 +131,7 @@ class AIFIG_Image_Color
             }
             $img->compositeImage($tinted, Imagick::COMPOSITE_DISSOLVE, 0, 0);
 
+            $img->setImageCompressionQuality(AIFIG_Image_Generator::compression_quality());
             $img->writeImage($file_path);
 
             $solid->clear();
@@ -204,10 +205,10 @@ class AIFIG_Image_Color
         $ext = strtolower(pathinfo($file_path, PATHINFO_EXTENSION));
 
         if (('jpg' === $ext || 'jpeg' === $ext) && function_exists('imagejpeg')) {
-            return (bool) imagejpeg($img, $file_path, 90);
+            return (bool) imagejpeg($img, $file_path, AIFIG_Image_Generator::compression_quality());
         }
         if ('webp' === $ext && function_exists('imagewebp')) {
-            return (bool) imagewebp($img, $file_path, 90);
+            return (bool) imagewebp($img, $file_path, AIFIG_Image_Generator::compression_quality());
         }
         if (function_exists('imagepng')) {
             return (bool) imagepng($img, $file_path);

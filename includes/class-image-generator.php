@@ -43,6 +43,32 @@ class AIFIG_Image_Generator
     }
 
     /**
+     * JPEG/WebP compression quality used for every save (WordPress's own default).
+     *
+     * @return int 1-100.
+     */
+    public static function compression_quality()
+    {
+        $quality = (int) apply_filters('aifig_image_compression_quality', 82);
+        return max(1, min(100, $quality));
+    }
+
+    /**
+     * Output format from the setting (WebP by default). Falls back to JPG when
+     * the server's image library can't write WebP.
+     *
+     * @return string png, jpg or webp.
+     */
+    public static function output_format()
+    {
+        $format = get_option('aifig_output_format', 'webp');
+        if ('webp' === $format && !wp_image_editor_supports(array('mime_type' => 'image/webp'))) {
+            $format = 'jpg';
+        }
+        return $format;
+    }
+
+    /**
      * Initialize API provider based on settings.
      */
     private function initialize_api_provider()
@@ -456,12 +482,24 @@ class AIFIG_Image_Generator
         }
 
         // Get output format
-        $output_format = get_option('aifig_output_format', 'png');
+        $output_format = self::output_format();
 
         // Convert image if needed (e.g. OpenAI returns PNG, but user wants JPG/WEBP)
         // We do this before sideloading to ensure the file content matches the extension
         $image_editor = wp_get_image_editor($temp_file);
         if (!is_wp_error($image_editor)) {
+            // Crop to the final size before upload, so WordPress builds its
+            // thumbnail sizes once, from the image that's actually kept.
+            $target_width  = (int) get_option('aifig_image_width', 1200);
+            $target_height = (int) get_option('aifig_image_height', 675);
+            $current_size  = $image_editor->get_size();
+            if ($target_width > 0 && $target_height > 0
+                && ($current_size['width'] !== $target_width || $current_size['height'] !== $target_height)) {
+                $image_editor->resize($target_width, $target_height, true);
+            }
+
+            $image_editor->set_quality(self::compression_quality());
+
             // Generate a new temp filename with the correct extension
             $converted_temp = wp_tempnam(sanitize_file_name($title) . '.' . $output_format);
             
@@ -506,9 +544,6 @@ class AIFIG_Image_Generator
                 )
             );
         }
-
-        // Resize image to exact dimensions if needed
-        $this->resize_image($attachment_id);
 
         // Force the brand colour with a local recolour pass, if enabled.
         $this->maybe_apply_color($attachment_id, $color_hex);
@@ -586,39 +621,6 @@ class AIFIG_Image_Generator
         if ($changed) {
             // Pixels changed; refresh attachment metadata (e.g. filesize).
             $metadata = wp_generate_attachment_metadata($attachment_id, $file);
-            wp_update_attachment_metadata($attachment_id, $metadata);
-        }
-    }
-
-    /**
-     * Resize image to exact dimensions.
-     *
-     * @param int $attachment_id Attachment ID.
-     */
-    private function resize_image($attachment_id)
-    {
-        $target_width = get_option('aifig_image_width', 1200);
-        $target_height = get_option('aifig_image_height', 675);
-
-        $file_path = get_attached_file($attachment_id);
-        if (!$file_path) {
-            return;
-        }
-
-        $image = wp_get_image_editor($file_path);
-        if (is_wp_error($image)) {
-            return;
-        }
-
-        $current_size = $image->get_size();
-
-        // Only resize if dimensions don't match
-        if ($current_size['width'] !== $target_width || $current_size['height'] !== $target_height) {
-            $image->resize($target_width, $target_height, true);
-            $image->save($file_path);
-
-            // Regenerate metadata
-            $metadata = wp_generate_attachment_metadata($attachment_id, $file_path);
             wp_update_attachment_metadata($attachment_id, $metadata);
         }
     }

@@ -4,7 +4,7 @@ Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -28,7 +28,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 * **Bulk Generation**: Automatically generate featured images for all posts that don't have one
 * **Bulk Regeneration**: Regenerate all featured images with a single click to refresh your site's look
 * **Image Quality Control**: Choose between Standard, HD, or Low quality generation (OpenAI models only)
-* **Multiple Output Formats**: Support for PNG, JPG, and WEBP formats (All Providers)
+* **Small, Fast Images**: Saves WEBP by default, so a 1200×675 featured image is usually around 50–150 KB. JPG and PNG are also available (All Providers)
 * **Customizable Prompts**: Customize the prompt template to match your brand and style
 * **Secure Storage**: API keys are encrypted before storage in your database
 * **WordPress Standards**: Built following WordPress.org coding and security standards
@@ -40,13 +40,13 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 * **OpenAI**
     * Models: GPT Image 2.6 Flare, GPT Image 2.6 Sunburst
     * Quality: Standard, HD, Low (varies by model)
-    * Format: PNG, JPG, WEBP (Autoconverted)
+    * Format: WEBP (default), JPG, PNG (Autoconverted)
 * **Stability AI**
     * Models: Stable Diffusion 3, SeeDream 4.5
-    * Format: PNG, JPG, WEBP (Native)
+    * Format: WEBP (default), JPG, PNG (Native)
 * **Google Gemini**
     * Models: Nano Banana 2.1 (needs a paid Gemini API key, there is no free tier)
-    * Format: PNG (Default)
+    * Format: WEBP (default), JPG, PNG (Autoconverted)
 
 = How It Works =
 
@@ -186,6 +186,14 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Changelog ==
 
+= 1.2.8 =
+* Much smaller images. WEBP is now the default output format, so a 1200×675 featured image is usually around 50–150 KB instead of about 1 MB as PNG.
+* Sites still set to PNG (the old default) switch to WEBP once on update. You can switch back under Settings > Output Format. If your server can't create WEBP files, JPG is used instead.
+* Images are now cropped to your image size before they're added to the Media Library, so WordPress creates its thumbnail sizes once. Before, it also left an extra set of thumbnail files made from the larger original.
+* The text and logo overlay, exact colour and social images now save at the same compression quality as everything else (82, WordPress's own default) instead of 90. Developers can change it with the `aifig_image_compression_quality` filter.
+* Stability AI: JPG output now asks Stability for "jpeg", the format name its API expects.
+* The Output Format setting now shows for every provider, Google Gemini included. Every provider's image is converted on your site, so the setting always applied.
+
 = 1.2.7 =
 * Fix: the Google Gemini option works again. Google shut down Imagen (the model it used for images) and gemini-2.0-flash (used for Auto Alt Text), so Gemini image generation failed and alt text fell back to the post title.
 * Gemini images now use Nano Banana 2.1, Google's replacement for Imagen. It needs a paid Gemini API key, as Google offers no free tier for it.
@@ -289,6 +297,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 * WordPress.org standards compliance
 
 == Upgrade Notice ==
+
+= 1.2.8 =
+Featured images are now saved as WEBP and come out around 50–150 KB instead of about 1 MB. Sites set to PNG switch to WEBP once; you can switch back in Settings.
 
 = 1.2.7 =
 Fixes the Google Gemini option after Google shut down Imagen. Gemini images now use Nano Banana 2.1, which needs a paid Gemini API key.

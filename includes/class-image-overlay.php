@@ -421,10 +421,10 @@ class AIFIG_Image_Overlay
         switch ($ext) {
             case 'jpg':
             case 'jpeg':
-                return imagejpeg($img, $file_path, 90);
+                return imagejpeg($img, $file_path, AIFIG_Image_Generator::compression_quality());
             case 'webp':
                 if (function_exists('imagewebp')) {
-                    return imagewebp($img, $file_path, 90);
+                    return imagewebp($img, $file_path, AIFIG_Image_Generator::compression_quality());
                 }
                 return imagepng($img, $file_path);
             case 'png':
@@ -508,6 +508,7 @@ class AIFIG_Image_Overlay
                 self::draw_logo_imagick($img, $w, $h, $pad, $logo, $opts);
             }
 
+            $img->setImageCompressionQuality(AIFIG_Image_Generator::compression_quality());
             $result = $img->writeImage($file_path);
             $img->clear();
             $img->destroy();

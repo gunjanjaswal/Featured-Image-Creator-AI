@@ -116,7 +116,7 @@ class AIFIG_Settings
             array(
                 'type' => 'string',
                 'sanitize_callback' => 'sanitize_text_field',
-                'default' => 'png',
+                'default' => 'webp',
             )
         );
 
@@ -966,15 +966,15 @@ class AIFIG_Settings
      */
     public function render_output_format_field()
     {
-        $format = get_option('aifig_output_format', 'png');
+        $format = get_option('aifig_output_format', 'webp');
         ?>
         <select name="aifig_output_format" id="aifig_output_format">
-            <option value="png" <?php selected($format, 'png'); ?>>PNG</option>
+            <option value="webp" <?php selected($format, 'webp'); ?>><?php esc_html_e('WEBP (smallest, recommended)', 'featured-image-creator-ai'); ?></option>
             <option value="jpg" <?php selected($format, 'jpg'); ?>>JPG</option>
-            <option value="webp" <?php selected($format, 'webp'); ?>>WEBP</option>
+            <option value="png" <?php selected($format, 'png'); ?>><?php esc_html_e('PNG (lossless, about 10-20x larger)', 'featured-image-creator-ai'); ?></option>
         </select>
         <p class="description">
-            <?php esc_html_e('Select output image format.', 'featured-image-creator-ai'); ?>
+            <?php esc_html_e('WEBP keeps a 1200x675 featured image around 50-150 KB. PNG is lossless, so AI images often come out near 1 MB. If your server can\'t create WEBP files, JPG is used instead.', 'featured-image-creator-ai'); ?>
         </p>
         <?php
     }
