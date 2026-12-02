@@ -104,7 +104,7 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 | 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | PNG, JPG, WEBP (native) |
 | 🔵 **Google Gemini** | Imagen | — | PNG |
 
-> 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-4o-mini`) and Gemini describe the image, while Stability AI falls back to the post title.
+> 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-6-luna`) and Gemini describe the image, while Stability AI falls back to the post title.
 
 ---
 
@@ -237,7 +237,7 @@ add_filter( 'aifig_social_variants', function ( $specs ) {
 } );
 
 // Pick the vision models used for Auto Alt Text.
-add_filter( 'aifig_openai_vision_model', fn() => 'gpt-4o-mini' );
+add_filter( 'aifig_openai_vision_model', fn() => 'gpt-6-luna' );
 add_filter( 'aifig_gemini_vision_model', fn() => 'gemini-2.0-flash' );
 
 // Opt in to routing through WordPress 7.0's core AI Client (off by default).
@@ -390,6 +390,11 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 ## 🗒️ Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.2.6
+- Auto Alt Text with OpenAI now uses gpt-6-luna instead of gpt-4o-mini, which OpenAI shuts down on 14 January 2027. Without this, alt text would quietly fall back to the post title after that date.
+- gpt-6-luna costs less per token than gpt-4o-mini. Reasoning is switched off for this call, so a short description stays quick and cheap.
+- If you picked a different model with the `aifig_openai_vision_model` filter, that still works.
 
 ### 1.2.5
 - Fix: OpenAI image generation failed with "The model 'gpt-image-1.5' does not exist" (HTTP 400). OpenAI has shut down DALL-E 3, GPT Image 1, GPT Image 1 Mini and GPT Image 1.5, so every OpenAI option in the plugin stopped working.

@@ -4,7 +4,7 @@ Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -186,6 +186,11 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Changelog ==
 
+= 1.2.6 =
+* Auto Alt Text with OpenAI now uses gpt-6-luna instead of gpt-4o-mini, which OpenAI shuts down on 14 January 2027. Without this, alt text would quietly fall back to the post title after that date.
+* gpt-6-luna costs less per token than gpt-4o-mini. Reasoning is switched off for this call, so a short description stays quick and cheap.
+* If you picked a different model with the `aifig_openai_vision_model` filter, that still works.
+
 = 1.2.5 =
 * Fix: OpenAI image generation failed with "The model 'gpt-image-1.5' does not exist" (HTTP 400). OpenAI has shut down DALL-E 3, GPT Image 1, GPT Image 1 Mini and GPT Image 1.5, so every OpenAI option in the plugin stopped working.
 * OpenAI now uses GPT Image 2.6. Pick Flare (fast, the default) or Sunburst (more detail) in Settings.
@@ -278,6 +283,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 * WordPress.org standards compliance
 
 == Upgrade Notice ==
+
+= 1.2.6 =
+Keeps Auto Alt Text working with OpenAI after gpt-4o-mini shuts down on 14 January 2027 by switching to gpt-6-luna.
 
 = 1.2.5 =
 Fixes OpenAI image generation. OpenAI shut down the old image models, so the plugin now uses GPT Image 2.6 and moves existing sites over automatically.

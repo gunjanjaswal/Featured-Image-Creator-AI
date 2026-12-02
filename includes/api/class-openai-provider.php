@@ -187,12 +187,12 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
         $data_uri = 'data:' . $this->guess_mime($file_path) . ';base64,' . base64_encode($bytes);
 
         /** This filter allows overriding the vision model used for alt text. */
-        $vision_model = apply_filters('aifig_openai_vision_model', 'gpt-4o-mini');
+        $vision_model = apply_filters('aifig_openai_vision_model', 'gpt-6-luna');
 
         $body = array(
-            'model'      => $vision_model,
-            'max_tokens' => 120,
-            'messages'   => array(
+            'model'                 => $vision_model,
+            'max_completion_tokens' => 120,
+            'messages'              => array(
                 array(
                     'role'    => 'user',
                     'content' => array(
@@ -208,6 +208,13 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
                 ),
             ),
         );
+
+        // gpt-6-luna is a reasoning model, and reasoning tokens count against the
+        // token cap. A one-line description needs none, so switch it off. Only sent
+        // for gpt-6-luna, since models without reasoning reject this parameter.
+        if ('gpt-6-luna' === $vision_model) {
+            $body['reasoning_effort'] = 'none';
+        }
 
         $response = wp_remote_post(
             'https://api.openai.com/v1/chat/completions',
