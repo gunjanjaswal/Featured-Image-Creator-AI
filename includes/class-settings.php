@@ -858,7 +858,7 @@ class AIFIG_Settings
             </optgroup>
             <optgroup label="Google">
                 <option value="gemini" <?php selected($provider, 'gemini'); ?>>
-                    <?php esc_html_e('Google Gemini (Imagen)', 'featured-image-creator-ai'); ?>
+                    <?php esc_html_e('Google Gemini (Nano Banana 2.1, paid key)', 'featured-image-creator-ai'); ?>
                 </option>
             </optgroup>
             <optgroup label="Stability AI">

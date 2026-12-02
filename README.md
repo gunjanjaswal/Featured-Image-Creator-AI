@@ -75,7 +75,7 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 ## 🧩 Features at a glance
 
 #### 🤖 Generation
-- **Three providers, many models** — OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Imagen), and Stability AI (Stable Diffusion 3, SeeDream).
+- **Three providers, many models** — OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Nano Banana 2.1), and Stability AI (Stable Diffusion 3, SeeDream).
 - **Bring your own API key**, encrypted at rest.
 - **Single or bulk** — one post from the editor, or every post in the background.
 - **Quality and format control** — Standard / HD / Low on OpenAI, and PNG / JPG / WEBP output.
@@ -102,9 +102,9 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 |----------|--------|-----------------|----------------|
 | 🟢 **OpenAI** | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst | Standard, HD, Low | PNG, JPG, WEBP (auto-converted) |
 | 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | PNG, JPG, WEBP (native) |
-| 🔵 **Google Gemini** | Imagen | — | PNG |
+| 🔵 **Google Gemini** | Nano Banana 2.1 (paid key) | — | PNG |
 
-> 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-6-luna`) and Gemini describe the image, while Stability AI falls back to the post title.
+> 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-6-luna`) and Gemini (`gemini-3.5-flash-lite`) describe the image, while Stability AI falls back to the post title.
 
 ---
 
@@ -238,7 +238,7 @@ add_filter( 'aifig_social_variants', function ( $specs ) {
 
 // Pick the vision models used for Auto Alt Text.
 add_filter( 'aifig_openai_vision_model', fn() => 'gpt-6-luna' );
-add_filter( 'aifig_gemini_vision_model', fn() => 'gemini-2.0-flash' );
+add_filter( 'aifig_gemini_vision_model', fn() => 'gemini-3.5-flash-lite' );
 
 // Opt in to routing through WordPress 7.0's core AI Client (off by default).
 add_filter( 'aifig_use_wp_ai_client', '__return_true' );
@@ -277,7 +277,7 @@ You pay your provider directly for generation. Rough guide (check current pricin
 |----------|--------------|---------|
 | OpenAI GPT Image 2.6 | Billed per token by OpenAI | [openai.com/pricing](https://openai.com/api/pricing/) |
 | Stability AI | ~$0.04 per image | [platform.stability.ai/pricing](https://platform.stability.ai/pricing) |
-| Google Gemini | Free tier, then usage-based | [ai.google.dev/pricing](https://ai.google.dev/pricing) |
+| Google Gemini (Nano Banana 2.1) | ~$0.034 per image, paid key only (no free tier) | [ai.google.dev/pricing](https://ai.google.dev/pricing) |
 
 > 🟢 Overlays, social sizes, and recolouring are done locally and **never** add to your API bill.
 
@@ -390,6 +390,12 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 ## 🗒️ Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.2.7
+- Fix: the Google Gemini option works again. Google shut down Imagen (the model it used for images) and gemini-2.0-flash (used for Auto Alt Text), so Gemini image generation failed and alt text fell back to the post title.
+- Gemini images now use Nano Banana 2.1, Google's replacement for Imagen. It needs a paid Gemini API key, as Google offers no free tier for it.
+- Gemini Auto Alt Text now uses Gemini 3.5 Flash-Lite.
+- Your Gemini API key is now sent in a request header instead of the URL.
 
 ### 1.2.6
 - Auto Alt Text with OpenAI now uses gpt-6-luna instead of gpt-4o-mini, which OpenAI shuts down on 14 January 2027. Without this, alt text would quietly fall back to the post title after that date.

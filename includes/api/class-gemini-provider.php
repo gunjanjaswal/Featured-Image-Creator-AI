@@ -13,17 +13,28 @@ if (!defined('WPINC')) {
 /**
  * Class AIFIG_Gemini_Provider
  *
- * Google Gemini (Imagen) API implementation.
+ * Google Gemini implementation on the Gemini Interactions API: Nano Banana 2.1
+ * for images (Google shut down Imagen) and Gemini 3.5 Flash-Lite for alt text.
  */
 class AIFIG_Gemini_Provider extends AIFIG_API_Interface
 {
 
     /**
-     * API endpoint for image generation.
+     * Gemini Interactions API endpoint, used for image generation and alt text.
      *
      * @var string
      */
-    private $api_endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-001:predict';
+    private $api_endpoint = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+
+    /**
+     * Image generation model.
+     */
+    const IMAGE_MODEL = 'gemini-nano-banana-2.1';
+
+    /**
+     * Default alt-text (vision) model.
+     */
+    const VISION_MODEL = 'gemini-3.5-flash-lite';
 
     /**
      * Get provider name.
@@ -32,7 +43,7 @@ class AIFIG_Gemini_Provider extends AIFIG_API_Interface
      */
     public function get_provider_name()
     {
-        return 'Google Gemini (Imagen)';
+        return 'Google Gemini (Nano Banana 2.1)';
     }
 
     /**
@@ -45,72 +56,44 @@ class AIFIG_Gemini_Provider extends AIFIG_API_Interface
      */
     public function generate_image($prompt, $width = 1024, $height = 675)
     {
-        // Gemini Imagen supports various aspect ratios
-        $aspect_ratio = $this->get_aspect_ratio($width, $height);
-
         $body = array(
-            'instances' => array(
+            'model'           => self::IMAGE_MODEL,
+            'input'           => array(
                 array(
-                    'prompt' => $prompt,
+                    'type' => 'text',
+                    'text' => $prompt,
                 ),
             ),
-            'parameters' => array(
-                'sampleCount' => 1,
-                'aspectRatio' => $aspect_ratio,
-                'safetyFilterLevel' => 'block_some',
+            'response_format' => array(
+                'type'         => 'image',
+                'aspect_ratio' => $this->get_aspect_ratio($width, $height),
             ),
         );
 
-        $response = wp_remote_post(
-            $this->api_endpoint . '?key=' . $this->api_key,
-            array(
-                'headers' => array(
-                    'Content-Type' => 'application/json',
-                ),
-                'body' => wp_json_encode($body),
-                'timeout' => 60,
-            )
-        );
-
-        if (is_wp_error($response)) {
-            return new WP_Error(
-                'api_request_failed',
-                sprintf(
-                    /* translators: %s: Error message */
-                    __('API request failed: %s', 'featured-image-creator-ai'),
-                    $response->get_error_message()
-                )
-            );
+        $data = $this->post_interaction($body, 120);
+        if (is_wp_error($data)) {
+            return $data;
         }
 
-        $response_code = wp_remote_retrieve_response_code($response);
-        $response_body = wp_remote_retrieve_body($response);
-        $data = json_decode($response_body, true);
-
-        if (200 !== $response_code) {
-            $error_message = isset($data['error']['message']) ? $data['error']['message'] : __('Unknown error', 'featured-image-creator-ai');
-
-            return new WP_Error(
-                'api_error',
-                sprintf(
-                    /* translators: 1: HTTP status code, 2: Error message */
-                    __('API returned error (HTTP %1$d): %2$s', 'featured-image-creator-ai'),
-                    $response_code,
-                    $error_message
-                )
-            );
+        // The image comes back base64-encoded in an "image" block of a model_output step.
+        $image_data = '';
+        foreach ($this->get_output_blocks($data, 'image') as $block) {
+            if (!empty($block['data'])) {
+                $image_data = base64_decode($block['data']);
+                break;
+            }
         }
 
-        // Extract image data from response
-        if (!isset($data['predictions'][0]['bytesBase64Encoded'])) {
+        if ('' === $image_data || false === $image_data) {
+            $status = isset($data['status']) ? (string) $data['status'] : '';
             return new WP_Error(
                 'invalid_response',
-                __('Invalid API response: No image data found', 'featured-image-creator-ai')
+                '' !== $status && 'completed' !== $status
+                    /* translators: %s: Interaction status returned by Gemini, e.g. "failed" or "incomplete". */
+                    ? sprintf(__('Invalid API response: No image data found (status: %s)', 'featured-image-creator-ai'), $status)
+                    : __('Invalid API response: No image data found', 'featured-image-creator-ai')
             );
         }
-
-        // Gemini returns base64 encoded image
-        $image_data = base64_decode($data['predictions'][0]['bytesBase64Encoded']);
 
         // Create temporary file
         $temp_file = wp_tempnam();
@@ -152,57 +135,136 @@ class AIFIG_Gemini_Provider extends AIFIG_API_Interface
         }
 
         /** This filter allows overriding the Gemini vision model used for alt text. */
-        $vision_model = apply_filters('aifig_gemini_vision_model', 'gemini-2.0-flash');
-
-        $endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($vision_model) . ':generateContent?key=' . $this->api_key;
+        $vision_model = apply_filters('aifig_gemini_vision_model', self::VISION_MODEL);
 
         $body = array(
-            'contents' => array(
+            'model' => $vision_model,
+            'input' => array(
                 array(
-                    'parts' => array(
-                        array('text' => $this->build_alt_text_prompt($context)),
-                        array(
-                            'inline_data' => array(
-                                'mime_type' => $this->guess_mime($file_path),
-                                'data'      => base64_encode($bytes),
-                            ),
-                        ),
-                    ),
+                    'type' => 'text',
+                    'text' => $this->build_alt_text_prompt($context),
+                ),
+                array(
+                    'type'      => 'image',
+                    'data'      => base64_encode($bytes),
+                    'mime_type' => $this->guess_mime($file_path),
                 ),
             ),
         );
 
-        $response = wp_remote_post(
-            $endpoint,
-            array(
-                'headers' => array('Content-Type' => 'application/json'),
-                'body'    => wp_json_encode($body),
-                'timeout' => 45,
-            )
-        );
-
-        if (is_wp_error($response)) {
-            return $response;
+        // Keep thinking to the minimum for a one-line description. Only sent for
+        // the default model, since other models may not accept this setting.
+        if (self::VISION_MODEL === $vision_model) {
+            $body['generation_config'] = array('thinking_level' => 'minimal');
         }
 
-        $code = wp_remote_retrieve_response_code($response);
-        $data = json_decode(wp_remote_retrieve_body($response), true);
-
-        if (200 !== $code) {
-            $message = isset($data['error']['message']) ? $data['error']['message'] : __('Unknown error', 'featured-image-creator-ai');
-            return new WP_Error('vision_error', $message);
+        $data = $this->post_interaction($body, 45);
+        if (is_wp_error($data)) {
+            return new WP_Error('vision_error', $data->get_error_message());
         }
 
-        if (!isset($data['candidates'][0]['content']['parts'][0]['text'])) {
+        $text = '';
+        foreach ($this->get_output_blocks($data, 'text') as $block) {
+            if (isset($block['text'])) {
+                $text .= ' ' . $block['text'];
+            }
+        }
+
+        if ('' === trim($text)) {
             return new WP_Error('vision_invalid', __('No description returned.', 'featured-image-creator-ai'));
         }
 
-        $alt = $this->clean_alt_text($data['candidates'][0]['content']['parts'][0]['text']);
+        $alt = $this->clean_alt_text($text);
         if ('' === $alt) {
             return new WP_Error('vision_empty', __('Empty description returned.', 'featured-image-creator-ai'));
         }
 
         return $alt;
+    }
+
+    /**
+     * Send a request to the Gemini Interactions API.
+     *
+     * @param array $body    Request body.
+     * @param int   $timeout Request timeout in seconds.
+     * @return array|WP_Error Decoded response on success, WP_Error on failure.
+     */
+    private function post_interaction($body, $timeout)
+    {
+        $response = wp_remote_post(
+            $this->api_endpoint,
+            array(
+                'headers' => array(
+                    'x-goog-api-key' => $this->api_key,
+                    'Content-Type'   => 'application/json',
+                    'Api-Revision'   => '2026-05-20',
+                ),
+                'body'    => wp_json_encode($body),
+                'timeout' => $timeout,
+            )
+        );
+
+        if (is_wp_error($response)) {
+            return new WP_Error(
+                'api_request_failed',
+                sprintf(
+                    /* translators: %s: Error message */
+                    __('API request failed: %s', 'featured-image-creator-ai'),
+                    $response->get_error_message()
+                )
+            );
+        }
+
+        $response_code = wp_remote_retrieve_response_code($response);
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+
+        if (200 !== $response_code) {
+            $error_message = isset($data['error']['message']) ? $data['error']['message'] : __('Unknown error', 'featured-image-creator-ai');
+
+            return new WP_Error(
+                'api_error',
+                sprintf(
+                    /* translators: 1: HTTP status code, 2: Error message */
+                    __('API returned error (HTTP %1$d): %2$s', 'featured-image-creator-ai'),
+                    $response_code,
+                    $error_message
+                )
+            );
+        }
+
+        return is_array($data) ? $data : array();
+    }
+
+    /**
+     * Collect the content blocks of one type (e.g. "image" or "text") from the
+     * model_output steps of an Interactions API response.
+     *
+     * @param array  $data Decoded response.
+     * @param string $type Block type to collect.
+     * @return array[] Matching blocks, in order.
+     */
+    private function get_output_blocks($data, $type)
+    {
+        $blocks = array();
+        if (empty($data['steps']) || !is_array($data['steps'])) {
+            return $blocks;
+        }
+
+        foreach ($data['steps'] as $step) {
+            if (!is_array($step) || (isset($step['type']) && 'model_output' !== $step['type'])) {
+                continue;
+            }
+            if (empty($step['content']) || !is_array($step['content'])) {
+                continue;
+            }
+            foreach ($step['content'] as $block) {
+                if (is_array($block) && isset($block['type']) && $type === $block['type']) {
+                    $blocks[] = $block;
+                }
+            }
+        }
+
+        return $blocks;
     }
 
     /**

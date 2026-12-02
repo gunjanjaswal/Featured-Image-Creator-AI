@@ -4,7 +4,7 @@ Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -13,7 +13,7 @@ Auto-generate AI featured images with OpenAI, Gemini or Stability AI: styles, te
 
 == Description ==
 
-Featured Image Creator AI is the ultimate tool to automatically generate professional-quality featured images for your WordPress posts using cutting-edge AI technology. Whether you need a single image or want to process your entire library, this plugin handles it all with support for top-tier AI providers like **OpenAI (GPT Image 2.6)**, **Google Gemini (Imagen)**, and **Stability AI (Stable Diffusion 3, SeeDream)**.
+Featured Image Creator AI is the ultimate tool to automatically generate professional-quality featured images for your WordPress posts using cutting-edge AI technology. Whether you need a single image or want to process your entire library, this plugin handles it all with support for top-tier AI providers like **OpenAI (GPT Image 2.6)**, **Google Gemini (Nano Banana 2.1)**, and **Stability AI (Stable Diffusion 3, SeeDream)**.
 
 = Features =
 
@@ -45,7 +45,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
     * Models: Stable Diffusion 3, SeeDream 4.5
     * Format: PNG, JPG, WEBP (Native)
 * **Google Gemini**
-    * Models: Imagen 3.0
+    * Models: Nano Banana 2.1 (needs a paid Gemini API key, there is no free tier)
     * Format: PNG (Default)
 
 = How It Works =
@@ -126,7 +126,7 @@ Yes, you need an API account from your chosen provider:
 
 The plugin itself is free. API costs vary by provider:
 * OpenAI GPT Image 2.6: billed by OpenAI per token, see openai.com/api/pricing
-* Google Gemini: Check current pricing at Google AI Studio
+* Google Gemini (Nano Banana 2.1): about $0.034 per image on a paid key, no free tier
 * Stability AI: ~$0.04 per image (varies by model)
 
 = Can I use my own images instead of AI-generated ones? =
@@ -185,6 +185,12 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 4. Generated featured image example
 
 == Changelog ==
+
+= 1.2.7 =
+* Fix: the Google Gemini option works again. Google shut down Imagen (the model it used for images) and gemini-2.0-flash (used for Auto Alt Text), so Gemini image generation failed and alt text fell back to the post title.
+* Gemini images now use Nano Banana 2.1, Google's replacement for Imagen. It needs a paid Gemini API key, as Google offers no free tier for it.
+* Gemini Auto Alt Text now uses Gemini 3.5 Flash-Lite.
+* Your Gemini API key is now sent in a request header instead of the URL.
 
 = 1.2.6 =
 * Auto Alt Text with OpenAI now uses gpt-6-luna instead of gpt-4o-mini, which OpenAI shuts down on 14 January 2027. Without this, alt text would quietly fall back to the post title after that date.
@@ -284,6 +290,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Upgrade Notice ==
 
+= 1.2.7 =
+Fixes the Google Gemini option after Google shut down Imagen. Gemini images now use Nano Banana 2.1, which needs a paid Gemini API key.
+
 = 1.2.6 =
 Keeps Auto Alt Text working with OpenAI after gpt-4o-mini shuts down on 14 January 2027 by switching to gpt-6-luna.
 
@@ -335,7 +344,7 @@ This plugin relies on the following third-party services:
 * Privacy Policy: https://openai.com/privacy/
 
 = Google Gemini API =
-* Service: Google Gemini (Imagen) Image Generation
+* Service: Google Gemini image generation (Nano Banana 2.1) and image description
 * Website: https://ai.google.dev/
 * API Documentation: https://ai.google.dev/docs
 * Terms of Service: https://policies.google.com/terms

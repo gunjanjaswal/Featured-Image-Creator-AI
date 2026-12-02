@@ -3,7 +3,7 @@
  * Plugin Name: Featured Image Creator AI
  * Plugin URI: https://github.com/gunjanjaswal/Featured-Image-Creator-AI
  * Description: Automatically generate 1200x675px featured images for posts using AI image generation APIs. Bring your own API key.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Requires at least: 5.8
  * Tested up to: 7.1
  * Requires PHP: 7.4
@@ -24,7 +24,7 @@ if (!defined('WPINC')) {
 /**
  * Current plugin version.
  */
-define('AIFIG_VERSION', '1.2.6');
+define('AIFIG_VERSION', '1.2.7');
 define('AIFIG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AIFIG_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('AIFIG_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -384,7 +384,7 @@ function aifig_register_connectors($registry)
 	$active_provider = get_option('aifig_api_provider', 'openai');
 	$provider_labels = array(
 		'openai'    => __('OpenAI (GPT Image)', 'featured-image-creator-ai'),
-		'gemini'    => __('Google Gemini (Imagen)', 'featured-image-creator-ai'),
+		'gemini'    => __('Google Gemini (Nano Banana 2.1)', 'featured-image-creator-ai'),
 		'stability' => __('Stability AI', 'featured-image-creator-ai'),
 	);
 	$credentials_urls = array(
