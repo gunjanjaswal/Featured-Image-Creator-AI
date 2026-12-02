@@ -1,10 +1,10 @@
 === Featured Image Creator AI ===
 Contributors: gunjanjaswal
-Tags: AI, featured image, DALL-E, stable diffusion, gemini
+Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -13,7 +13,7 @@ Auto-generate AI featured images with OpenAI, Gemini or Stability AI: styles, te
 
 == Description ==
 
-Featured Image Creator AI is the ultimate tool to automatically generate professional-quality featured images for your WordPress posts using cutting-edge AI technology. Whether you need a single image or want to process your entire library, this plugin handles it all with support for top-tier AI providers like **OpenAI (DALL-E 3, GPT Image models)**, **Google Gemini (Imagen)**, and **Stability AI (Stable Diffusion 3, SeeDream)**.
+Featured Image Creator AI is the ultimate tool to automatically generate professional-quality featured images for your WordPress posts using cutting-edge AI technology. Whether you need a single image or want to process your entire library, this plugin handles it all with support for top-tier AI providers like **OpenAI (GPT Image 2.6)**, **Google Gemini (Imagen)**, and **Stability AI (Stable Diffusion 3, SeeDream)**.
 
 = Features =
 
@@ -38,7 +38,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 = Supported AI Providers & Options =
 
 * **OpenAI**
-    * Models: DALL-E 3, GPT Image 1, GPT Image 1 (Mini), GPT Image 1.5, GPT Image Latest
+    * Models: GPT Image 2.6 Flare, GPT Image 2.6 Sunburst
     * Quality: Standard, HD, Low (varies by model)
     * Format: PNG, JPG, WEBP (Autoconverted)
 * **Stability AI**
@@ -125,7 +125,7 @@ Yes, you need an API account from your chosen provider:
 = How much does it cost? =
 
 The plugin itself is free. API costs vary by provider:
-* OpenAI DALL-E 3: ~$0.04-0.08 per image
+* OpenAI GPT Image 2.6: billed by OpenAI per token, see openai.com/api/pricing
 * Google Gemini: Check current pricing at Google AI Studio
 * Stability AI: ~$0.04 per image (varies by model)
 
@@ -185,6 +185,11 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 4. Generated featured image example
 
 == Changelog ==
+
+= 1.2.5 =
+* Fix: OpenAI image generation failed with "The model 'gpt-image-1.5' does not exist" (HTTP 400). OpenAI has shut down DALL-E 3, GPT Image 1, GPT Image 1 Mini and GPT Image 1.5, so every OpenAI option in the plugin stopped working.
+* OpenAI now uses GPT Image 2.6. Pick Flare (fast, the default) or Sunburst (more detail) in Settings.
+* Sites set to any of the old OpenAI models switch to GPT Image 2.6 Flare automatically. You don't need to re-save your settings.
 
 = 1.2.4 =
 * Tested and confirmed compatible with WordPress 7.1.4.
@@ -274,6 +279,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Upgrade Notice ==
 
+= 1.2.5 =
+Fixes OpenAI image generation. OpenAI shut down the old image models, so the plugin now uses GPT Image 2.6 and moves existing sites over automatically.
+
 = 1.2.3 =
 Makes the Bulk Generate buttons clearly visible against the purple banner, and fixes the "GPT Image Latest" model option, which previously returned an error when generating.
 
@@ -312,7 +320,7 @@ Initial release of Featured Image Creator AI.
 This plugin relies on the following third-party services:
 
 = OpenAI API =
-* Service: OpenAI DALL-E 3 Image Generation
+* Service: OpenAI GPT Image generation
 * Website: https://openai.com/
 * API Documentation: https://platform.openai.com/docs/api-reference/images
 * Terms of Service: https://openai.com/terms/

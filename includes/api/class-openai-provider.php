@@ -13,7 +13,7 @@ if (!defined('WPINC')) {
 /**
  * Class AIFIG_OpenAI_Provider
  *
- * OpenAI DALL-E 3 API implementation.
+ * OpenAI image generation (GPT Image models).
  */
 class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
 {
@@ -43,10 +43,10 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
      * Constructor.
      *
      * @param string $api_key API key.
-     * @param string $model   Model name (default: dall-e-3).
+     * @param string $model   Model name (default: gpt-image-2.6-flare).
      * @param string $quality Image quality (default: standard).
      */
-    public function __construct($api_key, $model = 'dall-e-3', $quality = 'standard')
+    public function __construct($api_key, $model = 'gpt-image-2.6-flare', $quality = 'standard')
     {
         parent::__construct($api_key);
         $this->model = $model;
@@ -73,8 +73,7 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
      */
     public function generate_image($prompt, $width = 1024, $height = 675)
     {
-        // DALL-E 3 supports specific sizes: 1024x1024, 1792x1024, or 1024x1792
-        // We'll use 1024x1024 and crop/resize as needed
+        // Request the closest standard GPT Image size, then crop/resize as needed
         $size = $this->get_closest_size($width, $height);
 
         $quality = $this->normalize_quality($this->quality);
@@ -281,7 +280,7 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
     }
 
     /**
-     * Get the closest supported size for DALL-E 3.
+     * Get the closest supported size for GPT Image models.
      *
      * @param int $width  Desired width.
      * @param int $height Desired height.
@@ -290,7 +289,6 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
     /**
      * Normalize the configured quality to a value the target model accepts.
      *
-     * DALL-E 3 accepts: standard, hd.
      * GPT Image models accept: low, medium, high, auto.
      *
      * @param string $quality Configured quality setting.
@@ -298,20 +296,6 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
      */
     private function normalize_quality($quality)
     {
-        if ('dall-e-3' === $this->model) {
-            $map = array(
-                'standard' => 'standard',
-                'hd'       => 'hd',
-                'high'     => 'hd',
-                'low'      => 'standard',
-                'medium'   => 'standard',
-                'auto'     => 'standard',
-            );
-
-            return isset($map[$quality]) ? $map[$quality] : 'standard';
-        }
-
-        // GPT Image models.
         $map = array(
             'low'      => 'low',
             'medium'   => 'medium',
@@ -326,21 +310,12 @@ class AIFIG_OpenAI_Provider extends AIFIG_API_Interface
 
     private function get_closest_size($width, $height)
     {
-        // Default supported sizes (DALL-E 3)
+        // Standard GPT Image sizes.
         $supported_sizes = array(
             '1024x1024' => array('width' => 1024, 'height' => 1024),
-            '1792x1024' => array('width' => 1792, 'height' => 1024),
-            '1024x1792' => array('width' => 1024, 'height' => 1792),
+            '1536x1024' => array('width' => 1536, 'height' => 1024),
+            '1024x1536' => array('width' => 1024, 'height' => 1536),
         );
-
-        // Custom sizes for GPT Image models (based on API error feedback)
-        if ($this->model !== 'dall-e-3') {
-            $supported_sizes = array(
-                '1024x1024' => array('width' => 1024, 'height' => 1024),
-                '1536x1024' => array('width' => 1536, 'height' => 1024),
-                '1024x1536' => array('width' => 1024, 'height' => 1536),
-            );
-        }
 
         // Calculate aspect ratio
         $target_ratio = $width / $height;

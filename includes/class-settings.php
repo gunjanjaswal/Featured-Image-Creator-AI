@@ -842,23 +842,18 @@ class AIFIG_Settings
     public function render_api_provider_field()
     {
         $provider = get_option('aifig_api_provider', 'openai');
+        // Retired OpenAI models now run on the default, so show that as selected.
+        if (in_array($provider, AIFIG_Image_Generator::RETIRED_OPENAI_SETTINGS, true)) {
+            $provider = 'openai';
+        }
         ?>
         <select name="aifig_api_provider" id="aifig_api_provider">
             <optgroup label="OpenAI">
                 <option value="openai" <?php selected($provider, 'openai'); ?>>
-                    <?php esc_html_e('DALL-E 3', 'featured-image-creator-ai'); ?>
+                    <?php esc_html_e('GPT Image 2.6 Flare (fast, recommended)', 'featured-image-creator-ai'); ?>
                 </option>
-                <option value="gpt-image-1" <?php selected($provider, 'gpt-image-1'); ?>>
-                    <?php esc_html_e('GPT Image 1', 'featured-image-creator-ai'); ?>
-                </option>
-                <option value="gpt-image-1-mini" <?php selected($provider, 'gpt-image-1-mini'); ?>>
-                    <?php esc_html_e('GPT Image 1 (Mini)', 'featured-image-creator-ai'); ?>
-                </option>
-                <option value="gpt-image-1.5" <?php selected($provider, 'gpt-image-1.5'); ?>>
-                    <?php esc_html_e('GPT Image 1.5', 'featured-image-creator-ai'); ?>
-                </option>
-                <option value="gpt-image-latest" <?php selected($provider, 'gpt-image-latest'); ?>>
-                    <?php esc_html_e('GPT Image Latest', 'featured-image-creator-ai'); ?>
+                <option value="gpt-image-2.6-sunburst" <?php selected($provider, 'gpt-image-2.6-sunburst'); ?>>
+                    <?php esc_html_e('GPT Image 2.6 Sunburst (more detail)', 'featured-image-creator-ai'); ?>
                 </option>
             </optgroup>
             <optgroup label="Google">
@@ -900,7 +895,7 @@ class AIFIG_Settings
             <p class="description">
                 <?php
                 $provider = get_option('aifig_api_provider', 'openai');
-                if (in_array($provider, ['openai', 'gpt-image-1', 'gpt-image-1.5', 'gpt-image-latest'])) {
+                if ('openai' === $provider || false !== strpos($provider, 'gpt-image')) {
                     printf(
                         /* translators: %s: OpenAI API keys URL */
                         esc_html__('Get your API key from %s', 'featured-image-creator-ai'),
@@ -961,7 +956,7 @@ class AIFIG_Settings
             </option>
         </select>
         <p class="description">
-            <?php esc_html_e('Select image quality (only applies to supported models like DALL-E 3).', 'featured-image-creator-ai'); ?>
+            <?php esc_html_e('Select image quality (applies to OpenAI models only).', 'featured-image-creator-ai'); ?>
         </p>
         <?php
     }

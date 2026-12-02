@@ -75,7 +75,7 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 ## 🧩 Features at a glance
 
 #### 🤖 Generation
-- **Three providers, many models** — OpenAI (DALL-E 3 and the GPT Image family), Google Gemini (Imagen), and Stability AI (Stable Diffusion 3, SeeDream).
+- **Three providers, many models** — OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Imagen), and Stability AI (Stable Diffusion 3, SeeDream).
 - **Bring your own API key**, encrypted at rest.
 - **Single or bulk** — one post from the editor, or every post in the background.
 - **Quality and format control** — Standard / HD / Low on OpenAI, and PNG / JPG / WEBP output.
@@ -100,7 +100,7 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 
 | Provider | Models | Quality options | Output formats |
 |----------|--------|-----------------|----------------|
-| 🟢 **OpenAI** | DALL-E 3, GPT Image 1, GPT Image 1 (Mini), GPT Image 1.5, GPT Image Latest | Standard, HD, Low | PNG, JPG, WEBP (auto-converted) |
+| 🟢 **OpenAI** | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst | Standard, HD, Low | PNG, JPG, WEBP (auto-converted) |
 | 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | PNG, JPG, WEBP (native) |
 | 🔵 **Google Gemini** | Imagen | — | PNG |
 
@@ -275,7 +275,7 @@ You pay your provider directly for generation. Rough guide (check current pricin
 
 | Provider | Approx. cost | Pricing |
 |----------|--------------|---------|
-| OpenAI DALL-E 3 | ~$0.04 standard / ~$0.08 HD per image | [openai.com/pricing](https://openai.com/api/pricing/) |
+| OpenAI GPT Image 2.6 | Billed per token by OpenAI | [openai.com/pricing](https://openai.com/api/pricing/) |
 | Stability AI | ~$0.04 per image | [platform.stability.ai/pricing](https://platform.stability.ai/pricing) |
 | Google Gemini | Free tier, then usage-based | [ai.google.dev/pricing](https://ai.google.dev/pricing) |
 
@@ -390,6 +390,11 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 ## 🗒️ Changelog
 
 The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+
+### 1.2.5
+- Fix: OpenAI image generation failed with "The model 'gpt-image-1.5' does not exist" (HTTP 400). OpenAI has shut down DALL-E 3, GPT Image 1, GPT Image 1 Mini and GPT Image 1.5, so every OpenAI option in the plugin stopped working.
+- OpenAI now uses GPT Image 2.6. Pick Flare (fast, the default) or Sunburst (more detail) in Settings.
+- Sites set to any of the old OpenAI models switch to GPT Image 2.6 Flare automatically. You don't need to re-save your settings.
 
 ### 1.2.4
 - Tested and confirmed compatible with WordPress 7.1.4.

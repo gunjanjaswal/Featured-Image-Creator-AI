@@ -19,6 +19,15 @@ class AIFIG_Image_Generator
 {
 
     /**
+     * Saved provider values for OpenAI image models that OpenAI has shut down
+     * (GPT Image 1, 1 Mini, 1.5 and the old "Latest" option). Sites still set to
+     * one of these use the default OpenAI model instead.
+     *
+     * @var string[]
+     */
+    const RETIRED_OPENAI_SETTINGS = array('gpt-image-1', 'gpt-image-1-mini', 'gpt-image-1.5', 'gpt-image-latest');
+
+    /**
      * API provider instance.
      *
      * @var AIFIG_API_Interface
@@ -48,23 +57,17 @@ class AIFIG_Image_Generator
         $provider_setting = get_option('aifig_api_provider', 'openai');
         $quality = get_option('aifig_image_quality', 'standard');
 
+        if (in_array($provider_setting, self::RETIRED_OPENAI_SETTINGS, true)) {
+            $provider_setting = 'openai';
+        }
+
         // Map setting to provider class and model/params
         switch ($provider_setting) {
-            case 'openai': // Default DALL-E 3
-                $this->api_provider = new AIFIG_OpenAI_Provider($api_key, 'dall-e-3', $quality);
+            case 'openai': // Default: GPT Image 2.6 Flare (DALL-E 3 was shut down by OpenAI)
+                $this->api_provider = new AIFIG_OpenAI_Provider($api_key, 'gpt-image-2.6-flare', $quality);
                 break;
-            case 'gpt-image-1':
-            case 'gpt-image-1-mini':
-            case 'gpt-image-1.5':
-                // These are real OpenAI image model ids; send them as-is.
-                $this->api_provider = new AIFIG_OpenAI_Provider($api_key, $provider_setting, $quality);
-                break;
-            case 'gpt-image-latest':
-                // OpenAI has no "latest" alias for image models, so an id of
-                // "gpt-image-latest" is rejected by the API. Point this at the
-                // current flagship GPT Image model instead. Also rescues sites
-                // that already saved this value.
-                $this->api_provider = new AIFIG_OpenAI_Provider($api_key, 'gpt-image-1', $quality);
+            case 'gpt-image-2.6-sunburst':
+                $this->api_provider = new AIFIG_OpenAI_Provider($api_key, 'gpt-image-2.6-sunburst', $quality);
                 break;
             case 'gemini':
                 $this->api_provider = new AIFIG_Gemini_Provider($api_key);
