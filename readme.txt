@@ -2,7 +2,7 @@
 Contributors: gunjanjaswal
 Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.8
 License: GPLv2 or later
