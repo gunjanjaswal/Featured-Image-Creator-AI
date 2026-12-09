@@ -27,7 +27,7 @@ Bring your own OpenAI, Google Gemini, or Stability AI key and let the plugin do 
 
 ## Table of contents
 
-- [What's new in 1.2.0](#-whats-new-in-120)
+- [What's new in 1.3.0](#-whats-new-in-130)
 - [Why you'll like it](#-why-youll-like-it)
 - [Features at a glance](#-features-at-a-glance)
 - [Supported providers & models](#-supported-providers--models)
@@ -47,18 +47,15 @@ Bring your own OpenAI, Google Gemini, or Stability AI key and let the plugin do 
 
 ---
 
-## ✨ What's new in 1.2.0
-
-> The 1.2.x line is all about colour and confidence: make your images match your brand, and know your setup works before you run a batch.
+## ✨ What's new in 1.3.0
 
 | 🆕 | Feature | What it does |
 |----|---------|--------------|
-| 🎨 | **Colour Theme** | Pick a brand colour and new images are built around it. The colour is woven into the prompt so every provider leans on it, with an optional **Exact Colour** pass that recolours the finished image locally (Imagick or GD) toward your exact hue. No extra API cost. |
-| 🖼️ | **Recolour Existing** | A new tab on the Bulk Generate screen shifts the colours of featured images you *already have* toward your brand colour. The image stays the same, only the colours change, and it runs on your server with no API calls. |
-| 🔌 | **Test API Key** | A button on the settings screen checks your saved key against the provider without generating an image, and tells you success or the exact error. Catch a bad key before you run a batch, not after. |
-| 🚀 | **Auto-generate on any publish** | A post published with no featured image now gets one even when it's published directly (REST API, quick publish), not only from a draft or a scheduled post. |
+| 📂 | **Custom post types** | A new **Post Types** setting picks which public post types get the editor meta box, the **Generate Featured Images** bulk action, Bulk Generate, and auto-generate on publish. Pages and any custom type that supports featured images are listed. Posts stays the only enabled type until you change it, so existing sites work as before. |
 
-Earlier in the 1.1.x line the featured image started refreshing instantly in the block editor, the Bulk Generate button got its visibility back, panels went full width, and the default image size moved to a clean 16:9 **1200×675**.
+Per-category colours still only read post categories, so other post types use the brand colour.
+
+Earlier, the 1.2.x line added the brand **Colour Theme** with per-category colours, the **Recolour Existing** bulk tool, and the **Test API Key** button. It also moved OpenAI to GPT Image 2.6, Gemini to Nano Banana 2.1, OpenAI alt text to gpt-6-luna, and made **WEBP** the default output, so a 1200×675 featured image is usually around 50-150 KB.
 
 ---
 
@@ -75,20 +72,21 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 ## 🧩 Features at a glance
 
 #### 🤖 Generation
-- **Three providers, many models** — OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Nano Banana 2.1), and Stability AI (Stable Diffusion 3, SeeDream).
+- **Three providers, many models.** OpenAI (GPT Image 2.6 Flare and Sunburst), Google Gemini (Nano Banana 2.1), and Stability AI (Stable Diffusion 3, SeeDream).
 - **Bring your own API key**, encrypted at rest.
-- **Single or bulk** — one post from the editor, or every post in the background.
-- **Quality and format control** — Standard / HD / Low on OpenAI, and WEBP (default) / JPG / PNG output. WEBP keeps a 1200×675 featured image around 50–150 KB.
+- **Single or bulk.** One post from the editor, or every post in the background.
+- **Any post type.** Posts by default; switch on pages or custom post types that support featured images.
+- **Quality and format control.** Standard / HD / Low on OpenAI, and WEBP (default) / JPG / PNG output. WEBP keeps a 1200×675 featured image around 50–150 KB.
 - **Custom prompt template** with a `{title}` placeholder.
 - **Auto-generate on publish** when a post goes live without a featured image.
 
 #### 🎨 Look & feel
-- **Style presets** — Photographic, Flat Illustration, Digital Art, 3D Render, Watercolour, Minimal, Isometric, Cyberpunk, Paper-cut, Corporate, Retro. Site default or per-post.
-- **Colour Theme** — a brand colour steered into the prompt, with an optional exact-colour recolour pass.
-- **Text & logo overlay** — burn an auto-wrapped headline and a logo or watermark onto the image, rendered locally with a bundled Poppins font.
+- **Style presets.** Photographic, Flat Illustration, Digital Art, 3D Render, Watercolour, Minimal, Isometric, Cyberpunk, Paper-cut, Corporate, Retro. Site default or per-post.
+- **Colour Theme.** A brand colour steered into the prompt, with an optional exact-colour recolour pass. Categories can have their own colour too.
+- **Text & logo overlay.** Burn an auto-wrapped headline and a logo or watermark onto the image, rendered locally with a bundled Poppins font.
 
 #### 🛠️ Workflow
-- **Image variations** — generate several options at once and pick the one you like; the rest are cleaned up.
+- **Image variations.** Generate several options at once and pick the one you like. The rest are cleaned up.
 - **Recolour existing images** in bulk toward your brand colour.
 - **Test API Key** button so you know your setup works.
 - **Auto alt text** from the provider's vision model, for SEO and accessibility.
@@ -101,10 +99,10 @@ Earlier in the 1.1.x line the featured image started refreshing instantly in the
 | Provider | Models | Quality options | Output formats |
 |----------|--------|-----------------|----------------|
 | 🟢 **OpenAI** | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst | Standard, HD, Low | WEBP (default), JPG, PNG (auto-converted) |
-| 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | — | WEBP (default), JPG, PNG (native) |
-| 🔵 **Google Gemini** | Nano Banana 2.1 (paid key) | — | WEBP (default), JPG, PNG (auto-converted) |
+| 🟣 **Stability AI** | Stable Diffusion 3, SeeDream 4.5 | n/a | WEBP (default), JPG, PNG (native) |
+| 🔵 **Google Gemini** | Nano Banana 2.1 (paid key) | n/a | WEBP (default), JPG, PNG (auto-converted) |
 
-> 💬 **Auto Alt Text** uses a vision model where one exists — OpenAI (`gpt-6-luna`) and Gemini (`gemini-3.5-flash-lite`) describe the image, while Stability AI falls back to the post title.
+> 💬 **Auto Alt Text** uses a vision model where one exists. OpenAI (`gpt-6-luna`) and Gemini (`gemini-3.5-flash-lite`) describe the image, while Stability AI falls back to the post title.
 
 ---
 
@@ -135,11 +133,11 @@ cp -r Featured-Image-Creator-AI /path/to/wordpress/wp-content/plugins/featured-i
 
 1. Open **Featured Image Creator AI → Settings** from the admin menu.
 2. Pick your **API Provider** and paste your **API key**:
-   - 🟢 OpenAI — [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-   - 🔵 Google Gemini — [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-   - 🟣 Stability AI — [platform.stability.ai/account/keys](https://platform.stability.ai/account/keys)
+   - 🟢 OpenAI: [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+   - 🔵 Google Gemini: [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
+   - 🟣 Stability AI: [platform.stability.ai/account/keys](https://platform.stability.ai/account/keys)
 3. Save, then click **Test API Key** to confirm the key works. ✅
-4. (Optional) Set a **Brand Colour**, a **Style**, and your image size.
+4. (Optional) Set a **Brand Colour**, a **Style**, your image size, and which **Post Types** the plugin works on.
 5. Edit any post and click **Generate Featured Image**, or run a batch from **Bulk Generate**.
 
 ---
@@ -151,7 +149,7 @@ cp -r Featured-Image-Creator-AI /path/to/wordpress/wp-content/plugins/featured-i
 
 <br/>
 
-Open any post in the editor and find the **AI Featured Image** box in the sidebar. Click **Generate Featured Image** and it's created and set as the thumbnail. Prefer options? Click **Generate Options** to get a grid, then click your favourite — the others are deleted for you.
+Open any post in the editor and find the **AI Featured Image** box in the sidebar. Click **Generate Featured Image** and it's created and set as the thumbnail. Prefer options? Click **Generate Options** to get a grid, then click your favourite. The others are deleted for you.
 
 </details>
 
@@ -162,11 +160,11 @@ Open any post in the editor and find the **AI Featured Image** box in the sideba
 
 Go to **Featured Image Creator AI → Bulk Generate**. Three tabs:
 
-- **Generate Missing** — covers every published post that has no featured image.
-- **Regenerate All** — rebuilds featured images for all posts (overwrites existing ones).
-- **Recolour Existing** — shifts the colours of images you already have toward your brand colour, without regenerating them.
+- **Generate Missing** covers every published post that has no featured image.
+- **Regenerate All** rebuilds featured images for all posts (overwrites existing ones).
+- **Recolour Existing** shifts the colours of images you already have toward your brand colour, without regenerating them.
 
-Each run shows live progress and a summary of successes and errors. You can also select posts on **Posts → All Posts** and use the **Generate Featured Images** bulk action.
+Each run shows live progress and a summary of successes and errors. You can also select posts on **Posts → All Posts** and use the **Generate Featured Images** bulk action. Bulk Generate and the bulk action cover the post types you turned on under **Settings → Post Types**.
 
 </details>
 
@@ -175,7 +173,7 @@ Each run shows live progress and a summary of successes and errors. You can also
 
 <br/>
 
-Under **Settings → Colour Theme**, turn the theme on and pick a **Brand Colour**. New images are built around that colour through the prompt. Switch on **Exact Colour** to also run a local recolour pass that pushes the finished image toward your precise hue, with an adjustable strength. To update images you already published, use the **Recolour Existing** tab on the Bulk Generate screen — it keeps the composition and only changes the colours, with no API calls.
+Under **Settings → Colour Theme**, turn the theme on and pick a **Brand Colour**. New images are built around that colour through the prompt. Switch on **Exact Colour** to also run a local recolour pass that pushes the finished image toward your precise hue, with an adjustable strength. To update images you already published, use the **Recolour Existing** tab on the Bulk Generate screen. It keeps the composition and only changes the colours, with no API calls.
 
 </details>
 
@@ -184,9 +182,9 @@ Under **Settings → Colour Theme**, turn the theme on and pick a **Brand Colour
 
 <br/>
 
-- **Styles** — set a default look under settings, or override it from the **Style** dropdown in the editor.
-- **Text & Logo Overlay** — enable it, use `{title}` for the headline, and configure font weight, size, colour, position, a readability scrim, and a logo corner. Rendered locally with Imagick or GD.
-- **Variations** — set how many options to produce (2–8). Each option uses one API credit.
+- **Styles:** set a default look under settings, or override it from the **Style** dropdown in the editor.
+- **Text & Logo Overlay:** enable it, use `{title}` for the headline, and configure font weight, size, colour, position, a readability scrim, and a logo corner. Rendered locally with Imagick or GD.
+- **Variations:** set how many options to produce (2 to 8). Each option uses one API credit.
 
 </details>
 
@@ -195,8 +193,8 @@ Under **Settings → Colour Theme**, turn the theme on and pick a **Brand Colour
 
 <br/>
 
-- **Auto Alt Text** — describe each generated image with the provider's vision model and save it as the attachment's alt text. Stability AI falls back to the post title.
-- **Social & Open Graph** — tick the sizes you want (Open Graph 1200×630, Twitter, square 1080×1080, Pinterest 1000×1500). Each is cropped locally from the generated image. With **Open Graph Image** on, the share image is set for Yoast SEO or Rank Math, or output as `og:image` / `twitter:image` tags when no SEO plugin is active.
+- **Auto Alt Text:** describe each generated image with the provider's vision model and save it as the attachment's alt text. Stability AI falls back to the post title.
+- **Social & Open Graph:** tick the sizes you want (Open Graph 1200×630, Twitter, square 1080×1080, Pinterest 1000×1500). Each is cropped locally from the generated image. With **Open Graph Image** on, the share image is set for Yoast SEO or Rank Math, or output as `og:image` / `twitter:image` tags when no SEO plugin is active.
 
 </details>
 
@@ -209,7 +207,7 @@ Under **Settings → Colour Theme**, turn the theme on and pick a **Brand Colour
 | **WordPress** | 5.8 or higher |
 | **PHP** | 7.4 or higher |
 | **API key** | OpenAI, Google Gemini, or Stability AI |
-| **`openssl`** | Required — encrypts your API key |
+| **`openssl`** | Required, encrypts your API key |
 | **`imagick` or `gd`** | Needed for overlays and the colour recolour pass |
 
 ---
@@ -240,6 +238,9 @@ add_filter( 'aifig_social_variants', function ( $specs ) {
 add_filter( 'aifig_openai_vision_model', fn() => 'gpt-6-luna' );
 add_filter( 'aifig_gemini_vision_model', fn() => 'gemini-3.5-flash-lite' );
 
+// Change the compression quality for saved images (default 82).
+add_filter( 'aifig_image_compression_quality', fn() => 75 );
+
 // Opt in to routing through WordPress 7.0's core AI Client (off by default).
 add_filter( 'aifig_use_wp_ai_client', '__return_true' );
 ```
@@ -263,7 +264,7 @@ add_action( 'aifig_auto_generate_result', function ( $result, $post_id ) {
 - API keys are encrypted with **AES-256-CBC** before they're stored.
 - Inputs are sanitised and validated; AJAX requests are nonce-checked; admin actions run capability checks.
 - Post titles are sent to your chosen provider to generate the image. With **Auto Alt Text** on (off by default), the generated image is also sent to that provider's vision model for a description.
-- Overlays, social crops, and the colour recolour pass are **processed locally** — no image data leaves your server for those steps.
+- Overlays, social crops, and the colour recolour pass are **processed locally**. No image data leaves your server for those steps.
 
 Provider policies: [OpenAI](https://openai.com/policies/) · [Google](https://policies.google.com/privacy) · [Stability AI](https://stability.ai/privacy-policy)
 
@@ -290,7 +291,7 @@ You pay your provider directly for generation. Rough guide (check current pricin
 
 <br/>
 
-No — changing the setting only affects newly generated images. To recolour images you already have, use the **Recolour Existing** tab on the Bulk Generate screen. It keeps each image the same and only shifts the colours.
+No. Changing the setting only affects newly generated images. To recolour images you already have, use the **Recolour Existing** tab on the Bulk Generate screen. It keeps each image the same and only shifts the colours.
 </details>
 
 <details>
@@ -358,9 +359,10 @@ If this plugin saves you time, a coffee goes a long way toward keeping it mainta
 
 **Gunjan Jaswal**
 
-[![Website](https://img.shields.io/badge/Website-gunjanjaswal.me-6c5ce7?style=flat-square&logo=google-chrome&logoColor=white)](https://gunjanjaswal.me)
+[![Website](https://img.shields.io/badge/Website-gunjanjaswal.me-6c5ce7?style=flat-square&logo=google-chrome&logoColor=white)](https://www.gunjanjaswal.me)
 [![Email](https://img.shields.io/badge/Email-hello@gunjanjaswal.me-ea4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@gunjanjaswal.me)
 [![GitHub](https://img.shields.io/badge/GitHub-gunjanjaswal-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/gunjanjaswal)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-gunjanjaswal-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
 
 ---
 
@@ -389,7 +391,10 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 
 ## 🗒️ Changelog
 
-The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+### 1.3.0
+- New: custom post type support. A new Post Types setting lets you pick which public post types get the editor meta box, the "Generate Featured Images" bulk action, Bulk Generate and auto-generate on publish. Pages and custom types that support featured images are listed.
+- Posts stays the only enabled type until you change it, so existing sites work as before.
+- Per-category colours still only read post categories. Other post types use the brand colour.
 
 ### 1.2.8
 - Much smaller images. WEBP is now the default output format, so a 1200×675 featured image is usually around 50–150 KB instead of about 1 MB as PNG.
@@ -434,3 +439,69 @@ The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
 - **New: Test API Key button.** On the settings screen, check your saved key against the provider without generating an image. It reports success or the exact error, so a wrong key is caught before you run a batch.
 - Auto-generate on publish now also covers posts published directly from new (for example via the REST API or quick publish), not only drafts and scheduled posts. A post published without a featured image still gets one.
 
+### 1.1.3
+- Fixed the "Generate All Images" button on the Bulk Generate screen showing up invisible against the purple banner. It was falling back to WordPress's default button styling instead of the plugin's own, so the label and border washed out and you could barely see it.
+- The progress and results panels on the Bulk Generate screen now run the full width of the page and sit centered, instead of being squeezed into a narrow card.
+- Default image size is now 1200x675 (a clean 16:9) instead of 1024x675. Sites that already have a size saved keep it; this only changes the default for new installs.
+
+### 1.1.2
+- The featured image now appears straight away in the block editor after you generate or pick one. It was only ever refreshing the classic editor's featured image box, which the block editor does not have, so the sidebar sat there looking empty until you reloaded the page even though the image had saved fine.
+- Tidied up a nonce check that a code scanner was reading as missing. The check was always there, the annotation around it just did not cover every line.
+
+### 1.1.1
+- Fixed an OpenAI "HTTP 400: Invalid value: 'standard'" error when generating with the GPT Image models. The quality setting is now mapped to each model's accepted values: DALL-E 3 uses Standard/HD, while GPT Image models use Low/Medium/High/Auto (Standard maps to Medium, HD to High).
+
+### 1.1.0
+- **New: Style Presets.** Pick a ready-made look (Photographic, Flat Illustration, Digital Art, 3D Render, Watercolor, Minimal, Isometric, Cyberpunk, Paper-cut, Corporate, Retro) as a site default or per post, no prompt engineering required. Extendable via the `aifig_style_presets` filter.
+- **New: Text & Logo Overlay.** Burn an auto-wrapped headline (the post title by default) and/or a logo/watermark directly onto generated images. Configurable font weight, size, color, vertical position, readability scrim (gradient/dark/light) and logo corner + size. Renders locally with Imagick or GD using a bundled Poppins (SIL OFL) font.
+- **New: Image Variations.** Generate multiple options at once from the editor and choose your favorite from a grid; unchosen images are deleted automatically. Count is configurable (2–8).
+- **New: Auto Alt Text.** Optionally describe each generated image with the provider's vision model (OpenAI `gpt-4o-mini` / Gemini) and save it as the attachment alt text for SEO and accessibility. Falls back to the post title for providers without vision. Models are filterable (`aifig_openai_vision_model`, `aifig_gemini_vision_model`).
+- **New: Social & Open Graph Images.** Generate Facebook/Open Graph (1200×630), Twitter/X, square (1080×1080) and Pinterest (1000×1500) sizes from each generated image. Cropping is done locally, no extra API credits. Optionally sets the Open Graph share image for Yoast SEO and Rank Math, with an `og:image` / `twitter:image` fallback when no SEO plugin is active. Sizes are extendable via the `aifig_social_variants` filter.
+- **New: "How to use" guide** added to the settings screen and the documentation, covering styles, overlays, variations, alt text and social images.
+- **New: "What's New" panel** shown once after updating the plugin, summarizing the latest features. It is dismissible per user and never appears on a fresh install.
+- Refactored the generator into reusable attachment/variation/alt-text steps; all generation paths (single, bulk, scheduled auto-publish) share the new style, overlay and social handling. Social variants are cleaned up and regenerated whenever the featured image changes.
+
+### 1.0.6
+- WordPress 7.0 integration:
+  - Iframed editor: documented the meta-box-only integration. The meta box renders in the parent admin chrome (not the editor iframe), so no asset changes were required.
+  - AI Client API: added `aifig_is_wp_ai_client_available()` (uses core `wp_supports_ai()` + `wp_ai_client_prompt()`) and `aifig_wp_ai_client_prompt()` helpers. Routing through the core client is opt-in via the `aifig_use_wp_ai_client` filter; bundled OpenAI / Gemini / Stability providers remain the default image-generation path.
+  - Connectors API: registers an `ai_provider` connector on the `wp_connectors_init` action so the encrypted `aifig_api_key` option surfaces on the central Connections screen alongside core's auto-discovered providers. Falls back silently on WP 6.x.
+
+### 1.0.5
+- Updated "Tested up to" to WordPress 7.0.
+- Replaced Buy Me a Coffee donation link with Ko-fi (https://ko-fi.com/gunjanjaswal).
+- Added "Contact Developer" link to plugin row meta on the Plugins screen.
+- Replaced raw error_log() calls on scheduled-publish auto-generate with a new `aifig_auto_generate_result` action hook so site owners can log results themselves.
+- Corrected GitHub repository slug in Documentation row-meta link.
+
+### 1.0.4
+- Fixed fatal error by requiring file.php before calling wp_tempnam() in OpenAI provider
+
+### 1.0.3
+- Enable Output Format selection (PNG/JPG/WEBP) for OpenAI models (images are automatically converted)
+- Updated documentation with full list of supported models and options
+- Improved compatibility with GPT Image 1 (Mini)
+
+### 1.0.2
+- Added new image generation models: GPT Image 1, GPT Image 1 (Mini), GPT Image 1.5, GPT Image Latest
+- Added SeaDream 4.5 support for Stability AI
+- Added image quality settings (Standard/HD/Low) and output format selection (PNG/JPG/WEBP)
+- Added Bulk Regeneration feature to regenerate images for all posts
+- Fixed image dimension error for custom models
+- Improved code quality and security (nonces, escaping)
+
+### 1.0.1
+- Added automatic featured image generation for scheduled posts
+- Fixed author name spelling
+- When a scheduled post is published without a featured image, one is automatically generated
+
+### 1.0.0
+- Initial release
+- OpenAI DALL-E 3 integration
+- Google Gemini (Imagen) integration
+- Stability AI (Stable Diffusion 3) integration
+- Single post image generation
+- Bulk generation for posts without featured images
+- Customizable prompt templates
+- Encrypted API key storage
+- WordPress.org standards compliance

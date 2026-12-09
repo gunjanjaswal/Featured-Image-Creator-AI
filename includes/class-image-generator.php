@@ -634,7 +634,7 @@ class AIFIG_Image_Generator
     public static function get_posts_without_featured_image($args = array())
     {
         $defaults = array(
-            'post_type' => 'post',
+            'post_type' => AIFIG_Settings::get_enabled_post_types(),
             'post_status' => 'publish',
             'posts_per_page' => -1,
             'fields' => 'ids',
@@ -664,7 +664,7 @@ class AIFIG_Image_Generator
     public static function get_posts_with_featured_image($args = array())
     {
         $defaults = array(
-            'post_type' => 'post',
+            'post_type' => AIFIG_Settings::get_enabled_post_types(),
             'post_status' => 'publish',
             'posts_per_page' => -1,
             'fields' => 'ids',

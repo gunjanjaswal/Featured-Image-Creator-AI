@@ -4,7 +4,7 @@ Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -23,7 +23,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 * **Image Variations**: **NEW!** Generate several options at once and pick your favorite from a grid. The unchosen images are cleaned up automatically.
 * **Auto Alt Text**: **NEW!** Writes accessible, SEO-friendly alt text by actually describing the generated image with the provider's vision model (OpenAI / Gemini), with a title-based fallback.
 * **Social & Open Graph Images**: **NEW!** Create Facebook/Open Graph (1200×630), Twitter, square and Pinterest sizes from the same generated image — cropped locally with no extra API cost. Optionally sets the Open Graph share image for Yoast SEO / Rank Math, or outputs og:image tags itself.
-* **Bring Your Own API Key**: Use your own OpenAI API key for complete control and transparency
+* **Bring Your Own API Key**: Use your own OpenAI or Google Gemini API key for complete control and transparency
 * **Single Post Generation**: Generate featured images one at a time from the post editor
 * **Bulk Generation**: Automatically generate featured images for all posts that don't have one
 * **Bulk Regeneration**: Regenerate all featured images with a single click to refresh your site's look
@@ -32,7 +32,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 * **Customizable Prompts**: Customize the prompt template to match your brand and style
 * **Secure Storage**: API keys are encrypted before storage in your database
 * **WordPress Standards**: Built following WordPress.org coding and security standards
-* **Flexible Dimensions**: Configure image dimensions (default: 1024x675px)
+* **Flexible Dimensions**: Configure image dimensions (default: 1200x675px)
 * **Scheduled Post Support**: Automatically generate featured images when scheduled posts are published
 
 = Supported AI Providers & Options =
@@ -52,7 +52,7 @@ Featured Image Creator AI is the ultimate tool to automatically generate profess
 
 1. Install and activate the plugin
 2. Go to Featured Image Creator AI in the admin menu
-3. Enter your OpenAI API key in Settings
+3. Enter your OpenAI or Google Gemini API key in Settings
 4. Customize the prompt template (optional)
 5. Generate images from the post editor or use bulk generation
 
@@ -135,7 +135,7 @@ Yes! This plugin is optional. You can still upload and set featured images manua
 
 = Will this work with custom post types? =
 
-Currently, the plugin only supports standard WordPress posts. Support for custom post types may be added in future versions.
+Yes. Go to Settings > Post Types and tick the types you want. Any public post type that supports featured images is listed, including Pages and custom types from other plugins. Posts is the only one ticked by default. Per-category colours only read post categories, so other types use your brand colour.
 
 = What happens if image generation fails? =
 
@@ -185,6 +185,11 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 4. Generated featured image example
 
 == Changelog ==
+
+= 1.3.0 =
+* New: custom post type support. A new Post Types setting lets you pick which public post types get the editor meta box, the "Generate Featured Images" bulk action, Bulk Generate and auto-generate on publish. Pages and custom types that support featured images are listed.
+* Posts stays the only enabled type until you change it, so existing sites work as before.
+* Per-category colours still only read post categories. Other post types use the brand colour.
 
 = 1.2.8 =
 * Much smaller images. WEBP is now the default output format, so a 1200×675 featured image is usually around 50–150 KB instead of about 1 MB as PNG.
@@ -298,6 +303,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Upgrade Notice ==
 
+= 1.3.0 =
+Adds custom post type support. Pick the types you want under Settings > Post Types. Posts stays the default.
+
 = 1.2.8 =
 Featured images are now saved as WEBP and come out around 50–150 KB instead of about 1 MB. Sites set to PNG switch to WEBP once; you can switch back in Settings.
 
@@ -372,7 +380,7 @@ When you use this plugin to generate images, your post titles are sent to your c
 
 == Support ==
 
-For support, please visit the [plugin support forum](https://wordpress.org/support/plugin/ai-featured-image-generator/).
+For support, please visit the [plugin support forum](https://wordpress.org/support/plugin/featured-image-creator-ai/).
 
 If you find this plugin helpful, consider [supporting on Ko-fi](https://ko-fi.com/gunjanjaswal) to back the development.
 

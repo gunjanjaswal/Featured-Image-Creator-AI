@@ -150,6 +150,16 @@ class AIFIG_Settings
             )
         );
 
+        register_setting(
+            'aifig_settings_group',
+            'aifig_post_types',
+            array(
+                'type' => 'array',
+                'sanitize_callback' => array($this, 'sanitize_post_types'),
+                'default' => array('post'),
+            )
+        );
+
         // --- AI enhancements ---
         register_setting(
             'aifig_settings_group',
@@ -446,6 +456,14 @@ class AIFIG_Settings
             'aifig_image_section'
         );
 
+        add_settings_field(
+            'aifig_post_types',
+            __('Post Types', 'featured-image-creator-ai'),
+            array($this, 'render_post_types_field'),
+            'aifig-settings',
+            'aifig_image_section'
+        );
+
         // --- AI Enhancements section ---
         add_settings_section(
             'aifig_enhance_section',
@@ -667,6 +685,53 @@ class AIFIG_Settings
         }
         $value = array_map('sanitize_text_field', $value);
         return array_values(array_intersect($valid, $value));
+    }
+
+    /**
+     * Public post types that support featured images, keyed by name.
+     *
+     * @return WP_Post_Type[]
+     */
+    public static function get_available_post_types()
+    {
+        $types = array();
+        foreach (get_post_types(array('public' => true), 'objects') as $name => $type) {
+            if ('attachment' !== $name && post_type_supports($name, 'thumbnail')) {
+                $types[$name] = $type;
+            }
+        }
+        return $types;
+    }
+
+    /**
+     * Post types the plugin works on (meta box, bulk actions, auto-generate).
+     *
+     * @return string[]
+     */
+    public static function get_enabled_post_types()
+    {
+        $types = get_option('aifig_post_types', array('post'));
+        if (!is_array($types)) {
+            $types = array();
+        }
+        $types = array_values(array_filter(array_map('sanitize_key', $types)));
+        return !empty($types) ? $types : array('post');
+    }
+
+    /**
+     * Sanitize the enabled post types to public types that support thumbnails.
+     *
+     * @param mixed $value Raw value (array of post type names).
+     * @return array
+     */
+    public function sanitize_post_types($value)
+    {
+        if (!is_array($value)) {
+            $value = array();
+        }
+        $valid = array_keys(self::get_available_post_types());
+        $value = array_values(array_intersect($valid, array_map('sanitize_key', $value)));
+        return !empty($value) ? $value : array('post');
     }
 
     /**
@@ -1008,6 +1073,28 @@ class AIFIG_Settings
             min="256" max="2048" class="small-text" /> px
         <p class="description">
             <?php esc_html_e('Desired image dimensions. Default: 1200×675px (recommended for featured images).', 'featured-image-creator-ai'); ?>
+        </p>
+        <?php
+    }
+
+    /**
+     * Render the post types checklist.
+     */
+    public function render_post_types_field()
+    {
+        $enabled = self::get_enabled_post_types();
+        ?>
+        <fieldset>
+            <?php foreach (self::get_available_post_types() as $name => $type): ?>
+                <label style="display:block;margin-bottom:6px;">
+                    <input type="checkbox" name="aifig_post_types[]" value="<?php echo esc_attr($name); ?>"
+                        <?php checked(in_array($name, $enabled, true)); ?> />
+                    <?php echo esc_html($type->labels->name); ?>
+                </label>
+            <?php endforeach; ?>
+        </fieldset>
+        <p class="description">
+            <?php esc_html_e('Turns on the editor meta box, the bulk action, Bulk Generate and auto-generate on publish for these types. Only public types that support featured images are listed. Per-category colours only read post categories, so other types use the brand colour. If nothing is ticked, Posts stays on.', 'featured-image-creator-ai'); ?>
         </p>
         <?php
     }

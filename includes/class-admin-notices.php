@@ -91,7 +91,12 @@ class AIFIG_Admin_Notices
     {
         // Only show on relevant admin pages
         $screen = get_current_screen();
-        if (!$screen || !in_array($screen->id, array('post', 'edit-post', 'settings_page_aifig-settings'), true)) {
+        $screen_ids = array('settings_page_aifig-settings');
+        foreach (AIFIG_Settings::get_enabled_post_types() as $post_type) {
+            $screen_ids[] = $post_type;
+            $screen_ids[] = 'edit-' . $post_type;
+        }
+        if (!$screen || !in_array($screen->id, $screen_ids, true)) {
             return;
         }
 

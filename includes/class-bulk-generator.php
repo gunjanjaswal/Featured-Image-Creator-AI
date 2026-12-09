@@ -23,8 +23,10 @@ class AIFIG_Bulk_Generator
      */
     public function __construct()
     {
-        add_filter('bulk_actions-edit-post', array($this, 'register_bulk_action'));
-        add_filter('handle_bulk_actions-edit-post', array($this, 'handle_bulk_action'), 10, 3);
+        foreach (AIFIG_Settings::get_enabled_post_types() as $post_type) {
+            add_filter('bulk_actions-edit-' . $post_type, array($this, 'register_bulk_action'));
+            add_filter('handle_bulk_actions-edit-' . $post_type, array($this, 'handle_bulk_action'), 10, 3);
+        }
         add_action('admin_notices', array($this, 'bulk_action_notices'));
         add_action('admin_menu', array($this, 'add_bulk_page'));
         add_action('wp_ajax_aifig_batch_generate', array($this, 'ajax_batch_generate'));

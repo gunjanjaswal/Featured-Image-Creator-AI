@@ -38,7 +38,7 @@ class AIFIG_Post_Meta_Box
             'aifig-generate-box',
             __('Featured Image Creator AI', 'featured-image-creator-ai'),
             array($this, 'render_meta_box'),
-            'post',
+            AIFIG_Settings::get_enabled_post_types(),
             'side',
             'default'
         );

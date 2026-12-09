@@ -3,9 +3,9 @@
  * Plugin Name: Featured Image Creator AI
  * Plugin URI: https://github.com/gunjanjaswal/Featured-Image-Creator-AI
  * Description: Automatically generate 1200x675px featured images for posts using AI image generation APIs. Bring your own API key.
- * Version: 1.2.8
+ * Version: 1.3.0
  * Requires at least: 5.8
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
@@ -24,7 +24,7 @@ if (!defined('WPINC')) {
 /**
  * Current plugin version.
  */
-define('AIFIG_VERSION', '1.2.8');
+define('AIFIG_VERSION', '1.3.0');
 define('AIFIG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AIFIG_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('AIFIG_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -189,8 +189,8 @@ add_action('wp_head', array('AIFIG_Social_Variants', 'maybe_output_og_tags'), 5)
  */
 function aifig_auto_generate_on_publish($post)
 {
-	// Only process posts (not pages or custom post types)
-	if ($post->post_type !== 'post') {
+	// Only process the post types enabled in Settings.
+	if (!in_array($post->post_type, AIFIG_Settings::get_enabled_post_types(), true)) {
 		return;
 	}
 
