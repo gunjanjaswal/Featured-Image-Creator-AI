@@ -391,6 +391,9 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 
 ## 🗒️ Changelog
 
+### 1.3.2
+- Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 ### 1.3.1
 - Security: bulk generation, bulk recolouring and the Generate Featured Images bulk action now check that the user can edit each post.
 - Security: picking an image from the generated options now checks the user's permissions before setting it or deleting the other options.

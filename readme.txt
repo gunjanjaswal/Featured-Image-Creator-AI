@@ -4,7 +4,7 @@ Tags: AI, featured image, openai, stable diffusion, gemini
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/gunjanjaswal
@@ -186,6 +186,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 
 == Changelog ==
 
+= 1.3.2 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 = 1.3.1 =
 * Security: bulk generation, bulk recolouring and the Generate Featured Images bulk action now check that the user can edit each post.
 * Security: picking an image from the generated options now checks the user's permissions before setting it or deleting the other options.
@@ -306,6 +309,9 @@ Yes, the plugin works with both the Classic Editor and Gutenberg (Block Editor).
 * WordPress.org standards compliance
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Housekeeping release with no feature changes.
 
 = 1.3.1 =
 Security fix release. Please update.
