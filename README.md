@@ -391,6 +391,10 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 
 ## 🗒️ Changelog
 
+### 1.3.1
+- Security: bulk generation, bulk recolouring and the Generate Featured Images bulk action now check that the user can edit each post.
+- Security: picking an image from the generated options now checks the user's permissions before setting it or deleting the other options.
+
 ### 1.3.0
 - New: custom post type support. A new Post Types setting lets you pick which public post types get the editor meta box, the "Generate Featured Images" bulk action, Bulk Generate and auto-generate on publish. Pages and custom types that support featured images are listed.
 - Posts stays the only enabled type until you change it, so existing sites work as before.

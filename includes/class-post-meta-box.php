@@ -319,7 +319,7 @@ class AIFIG_Post_Meta_Box
             wp_send_json_error(array('message' => __('Invalid selection.', 'featured-image-creator-ai')));
         }
 
-        if (!current_user_can('edit_post', $post_id)) {
+        if (!current_user_can('edit_post', $post_id) || !current_user_can('edit_post', $chosen_id)) {
             wp_send_json_error(array('message' => __('You do not have permission to edit this post.', 'featured-image-creator-ai')));
         }
 

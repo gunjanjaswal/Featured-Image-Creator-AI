@@ -76,6 +76,12 @@ class AIFIG_Bulk_Generator
         $errors = 0;
 
         foreach ($post_ids as $post_id) {
+            // Only posts this user may edit.
+            if (!current_user_can('edit_post', $post_id)) {
+                $errors++;
+                continue;
+            }
+
             // Skip if already has featured image
             if (has_post_thumbnail($post_id)) {
                 continue;
@@ -411,6 +417,17 @@ class AIFIG_Bulk_Generator
             );
         }
 
+        if (!current_user_can('edit_post', $post_id)) {
+            wp_send_json_error(
+                array(
+                    'message' => __('You do not have permission to edit this post.', 'featured-image-creator-ai'),
+                    'post_id' => $post_id,
+                    /* translators: %d: Post ID */
+                    'post_title' => sprintf(__('Post #%d', 'featured-image-creator-ai'), $post_id),
+                )
+            );
+        }
+
         // Generate image
         $generator = new AIFIG_Image_Generator();
         $attachment_id = $generator->generate_for_post($post_id);
@@ -476,6 +493,15 @@ class AIFIG_Bulk_Generator
 
         if (!$post_id) {
             wp_send_json_error(array('message' => __('Invalid post ID.', 'featured-image-creator-ai')));
+        }
+
+        if (!current_user_can('edit_post', $post_id)) {
+            wp_send_json_error(array(
+                'message'    => __('You do not have permission to edit this post.', 'featured-image-creator-ai'),
+                'post_id'    => $post_id,
+                /* translators: %d: Post ID */
+                'post_title' => sprintf(__('Post #%d', 'featured-image-creator-ai'), $post_id),
+            ));
         }
 
         $color = sanitize_hex_color(get_option('aifig_color_value', ''));

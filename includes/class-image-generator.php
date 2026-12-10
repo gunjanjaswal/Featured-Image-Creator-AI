@@ -293,8 +293,8 @@ class AIFIG_Image_Generator
             if (!$discard_id || $discard_id === $chosen_id) {
                 continue;
             }
-            // Only delete images this plugin generated.
-            if (get_post_meta($discard_id, '_aifig_generated', true)) {
+            // Only delete images this plugin generated, and only ones the user may delete.
+            if (get_post_meta($discard_id, '_aifig_generated', true) && current_user_can('delete_post', $discard_id)) {
                 wp_delete_attachment($discard_id, true);
             }
         }
