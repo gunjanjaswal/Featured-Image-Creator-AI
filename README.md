@@ -35,15 +35,15 @@ Bring your own OpenAI, Google Gemini, or Stability AI key and let the plugin do 
 - [Quick start](#-quick-start)
 - [Using the plugin](#-using-the-plugin)
 - [Requirements](#-requirements)
-- [Hooks & filters for developers](#-hooks--filters-for-developers)
+- [Hooks & filters for developers](#%E2%80%8D-hooks--filters-for-developers)
 - [Security & privacy](#-security--privacy)
 - [What it costs to run](#-what-it-costs-to-run)
 - [FAQ](#-faq)
 - [Contributing](#-contributing)
-- [Support the project](#-support-the-project)
+- [Support the project](#%EF%B8%8F-support-the-project)
 - [Author](#-author)
 - [License](#-license)
-- [Changelog](#-changelog)
+- [Changelog](#%EF%B8%8F-changelog)
 
 ---
 
