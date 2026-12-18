@@ -391,6 +391,9 @@ Bundled **Poppins** font is used under the [SIL Open Font License](https://scrip
 
 ## 🗒️ Changelog
 
+### 1.3.3
+- Fixed the contents links in the GitHub README: Changelog, Support the project and Hooks & filters now jump to their sections. No plugin changes.
+
 ### 1.3.2
 - Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
